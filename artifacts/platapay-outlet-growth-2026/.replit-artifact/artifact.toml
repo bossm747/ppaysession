@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/"
+title = "PlataPay Outlet Growth Experience 2026"
+description = "A cinematic, interactive 60-minute masterclass that helps PlataPay outlet owners increase transactions, cross-sell useful services, dominate their local area, adopt practical AI tools, and complete a 30-day revenue growth challenge."
+version = "1.0.0"
+id = "artifacts/platapay-outlet-growth-2026"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24793
+
+[services.development]
+run = "pnpm --filter @workspace/platapay-outlet-growth-2026 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/platapay-outlet-growth-2026", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/platapay-outlet-growth-2026/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24793"
+BASE_PATH = "/"
