@@ -2,3 +2,54 @@
 @theme inline { --color-primary: var(--slide-primary); --color-accent: var(--slide-accent); --color-bg: var(--slide-bg); --color-text: var(--slide-text); --color-muted: var(--slide-muted); --color-silver: var(--slide-silver); --font-display: var(--font-display-family); --font-body: var(--font-body-family); }
 :root { --slide-primary:#4C008A; --slide-accent:#7FBA59; --slide-bg:#100816; --slide-text:#F8F5FB; --slide-muted:#BCAFC7; --slide-silver:#D8DCE2; --font-display-family:'Sora',sans-serif; --font-body-family:'Manrope',sans-serif; color-scheme:dark; }
 html,body,#root{width:100%;height:100%;margin:0} body{background:var(--slide-bg);color:var(--slide-text)} .slide{width:100vw;height:100vh;overflow:hidden}.slide-viewer{touch-action:none;user-select:none;-webkit-user-select:none}
+
+.cinema-launch-link{position:fixed;right:2vw;top:2vh;z-index:20;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(16,8,22,.62);color:#F8F5FB;font:700 1vw/1.1 var(--font-body-family);letter-spacing:.14em;padding:1.1vh 1.25vw;text-decoration:none;backdrop-filter:blur(12px);transition:background .2s ease,border-color .2s ease}
+.cinema-launch-link:hover{background:#4C008A;border-color:#7FBA59}
+.cinema-shell{position:relative;width:100vw;height:100vh;overflow:hidden;background:#100816;color:#F8F5FB;font-family:var(--font-body-family)}
+.cinema-ambient{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 75% 20%,rgba(76,0,138,.34),transparent 35%),linear-gradient(135deg,#100816 0%,#180B25 58%,#0C1225 100%);pointer-events:none}
+.cinema-grid{position:absolute;inset:-20%;opacity:.11;background-image:linear-gradient(rgba(216,220,226,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(216,220,226,.16) 1px,transparent 1px);background-size:5vw 5vw;transform:perspective(700px) rotateX(62deg) translateY(24vh);animation:cinema-grid-drift 18s linear infinite}
+.cinema-orb{position:absolute;border-radius:50%;filter:blur(32px);mix-blend-mode:screen}
+.cinema-orb-one{top:-16vh;right:8vw;width:32vw;height:32vw;background:radial-gradient(circle,rgba(76,0,138,.72),transparent 68%);animation:cinema-orb-one 15s ease-in-out infinite}
+.cinema-orb-two{bottom:-20vh;left:-7vw;width:30vw;height:30vw;background:radial-gradient(circle,rgba(127,186,89,.22),transparent 66%);animation:cinema-orb-two 19s ease-in-out infinite}
+.cinema-trail{position:absolute;height:2px;transform-origin:left center;background:linear-gradient(90deg,transparent,#7FBA59 16%,#9B6BDD 68%,transparent);box-shadow:0 0 18px rgba(127,186,89,.5)}
+.cinema-trail-one{top:28%;left:-12%;width:70%;animation:cinema-trail-one 9s cubic-bezier(.16,1,.3,1) infinite}
+.cinema-trail-two{right:-18%;bottom:25%;width:58%;opacity:.55;animation:cinema-trail-two 12s cubic-bezier(.16,1,.3,1) infinite}
+.cinema-brand-watermark{position:absolute;right:4vw;bottom:11vh;z-index:1;width:12vw;opacity:.1;filter:grayscale(1);pointer-events:none}
+.cinema-brand-watermark img{display:block;width:100%;border-radius:.5vw}
+.cinema-stage{position:absolute;inset:0;z-index:2;perspective:1600px}
+.cinema-slide{position:absolute;inset:0;will-change:transform,opacity,clip-path}
+.cinema-slide-exit{z-index:2;animation:cinema-scene-exit .76s cubic-bezier(.7,0,.84,0) both}
+.cinema-slide-enter{z-index:3;animation:cinema-scene-enter 1.05s cubic-bezier(.16,1,.3,1) both}
+.cinema-slide video{pointer-events:none}
+.cinema-slide video::-webkit-media-controls{display:none!important}
+.cinema-slide-enter h1{animation:cinema-type-reveal .85s cubic-bezier(.16,1,.3,1) .14s both}
+.cinema-slide-enter p{animation:cinema-detail-reveal .72s cubic-bezier(.16,1,.3,1) .34s both}
+.cinema-slide-enter img{animation:cinema-media-reveal .95s cubic-bezier(.16,1,.3,1) .18s both}
+.cinema-slide-enter video{animation:cinema-media-reveal .95s cubic-bezier(.16,1,.3,1) .1s both}
+.cinema-slide-enter [class*="rounded-"]{animation:cinema-card-reveal .68s cubic-bezier(.16,1,.3,1) .4s both}
+.cinema-topbar{position:absolute;top:2vh;left:2vw;right:2vw;z-index:10;display:flex;align-items:center;gap:1.3vw;pointer-events:none}
+.cinema-topbar-logo{width:7vw;height:3.5vw;border:1px solid rgba(255,255,255,.16);border-radius:.4vw;object-fit:contain}
+.cinema-mode-label{display:grid;gap:.25vh;font-size:.85vw;letter-spacing:.16em;color:rgba(248,245,251,.58)}
+.cinema-mode-label strong{max-width:42vw;overflow:hidden;color:#F8F5FB;font-size:1.05vw;letter-spacing:.03em;text-overflow:ellipsis;white-space:nowrap}
+.cinema-exit-link{margin-left:auto;pointer-events:auto;color:rgba(248,245,251,.7);font-size:.86vw;font-weight:700;letter-spacing:.14em;text-decoration:none}
+.cinema-exit-link:hover{color:#7FBA59}
+.cinema-controls{position:absolute;right:2vw;bottom:2vh;left:2vw;z-index:10;display:flex;align-items:center;gap:1vw}
+.cinema-control-button{border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(16,8,22,.72);color:#F8F5FB;font:700 .82vw/1 var(--font-body-family);letter-spacing:.13em;padding:1.1vh 1vw;cursor:pointer;backdrop-filter:blur(12px);transition:background .2s ease,border-color .2s ease}
+.cinema-control-button:hover{border-color:#7FBA59;background:#4C008A}
+.cinema-progress{height:4px;flex:1;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.2)}
+.cinema-progress-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4C008A,#9B6BDD 58%,#7FBA59);transition:width .08s linear}
+.cinema-slide-count{min-width:4.5vw;color:rgba(248,245,251,.72);font-size:.82vw;font-weight:700;letter-spacing:.12em;text-align:right}
+.reduced-motion .cinema-grid,.reduced-motion .cinema-orb,.reduced-motion .cinema-trail{animation:none}
+.reduced-motion .cinema-slide-enter,.reduced-motion .cinema-slide-exit,.reduced-motion .cinema-slide-enter h1,.reduced-motion .cinema-slide-enter p,.reduced-motion .cinema-slide-enter img,.reduced-motion .cinema-slide-enter video,.reduced-motion .cinema-slide-enter [class*="rounded-"]{animation:none}
+@keyframes cinema-grid-drift{0%{transform:perspective(700px) rotateX(62deg) translate3d(0,24vh,0)}50%{transform:perspective(700px) rotateX(62deg) translate3d(-4vw,20vh,0)}100%{transform:perspective(700px) rotateX(62deg) translate3d(0,24vh,0)}}
+@keyframes cinema-orb-one{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-9vw,7vh,0) scale(1.2)}}
+@keyframes cinema-orb-two{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(16vw,-10vh,0) scale(.82)}}
+@keyframes cinema-trail-one{0%{transform:translate3d(-10vw,0,0) rotate(-9deg);opacity:0}18%{opacity:.85}82%{opacity:.5}100%{transform:translate3d(120vw,14vh,0) rotate(9deg);opacity:0}}
+@keyframes cinema-trail-two{0%{transform:translate3d(34vw,0,0) rotate(8deg);opacity:0}22%{opacity:.5}78%{opacity:.35}100%{transform:translate3d(-110vw,-12vh,0) rotate(-10deg);opacity:0}}
+@keyframes cinema-scene-enter{0%{opacity:0;transform:translate3d(3.5%,1.5%,0) scale(1.04) rotateY(-2deg);clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}58%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateY(0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes cinema-scene-exit{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(-3%,0,0) scale(.98);filter:blur(5px)}}
+@keyframes cinema-type-reveal{0%{opacity:0;transform:translate3d(0,2.4vh,0) scale(.98);filter:blur(10px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes cinema-detail-reveal{0%{opacity:0;transform:translate3d(0,1.4vh,0);filter:blur(6px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes cinema-media-reveal{0%{opacity:0;transform:translate3d(2vw,0,0) scale(1.03)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes cinema-card-reveal{0%{opacity:0;transform:translate3d(0,2vh,0) scale(.97)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media (max-width:700px){.cinema-topbar{top:1.5vh}.cinema-topbar-logo{width:15vw;height:7vw}.cinema-mode-label{font-size:1.7vw}.cinema-mode-label strong{font-size:2vw;max-width:47vw}.cinema-exit-link{font-size:1.65vw}.cinema-control-button{font-size:1.7vw;padding:1.3vh 1.8vw}.cinema-slide-count{font-size:1.7vw}.cinema-launch-link{font-size:1.8vw}}

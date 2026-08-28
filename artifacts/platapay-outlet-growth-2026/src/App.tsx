@@ -17,6 +17,7 @@ import { slides } from '@/slideLoader';
 import type { Action } from '@/.sdm/core/schema';
 import { isSdmEditingActive } from '@/.sdm/editingState';
 import { useLocation } from 'wouter';
+import CinematicExperience from '@/pages/CinematicExperience';
 
 function getSlideIndex(pathname: string): number {
   const match = pathname.match(/^\/slide(\d+)$/);
@@ -229,6 +230,8 @@ function AllSlides() {
 // This component is used for the deployed view at `/`
 function SlideViewer() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const cinemaMode =
+    new URLSearchParams(window.location.search).get('mode') === 'cinema';
   const [dims, setDims] = useState(() => ({
     width: Math.min(window.innerWidth, window.innerHeight * (16 / 9)),
     height: Math.min(window.innerHeight, window.innerWidth * (9 / 16)),
@@ -271,11 +274,16 @@ function SlideViewer() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const firstPosition = slides.length > 0 ? slides[0].position : 1;
 
+  if (cinemaMode) return <CinematicExperience />;
+
   return (
     <div
       className="slide-viewer h-screen w-screen overflow-hidden bg-black flex items-center justify-center"
       onClick={() => iframeRef.current?.focus()}
     >
+      <a className="cinema-launch-link" href={`${base}/?mode=cinema`}>
+        CINEMA MODE
+      </a>
       <iframe
         ref={iframeRef}
         src={`${base}/slide${firstPosition}?replitMotion=1`}
