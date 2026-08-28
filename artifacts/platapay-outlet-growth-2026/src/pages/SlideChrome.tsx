@@ -16,7 +16,7 @@ export function Frame({
       <div className="absolute inset-y-0 left-[3.2vw] w-px bg-gradient-to-b from-transparent via-white/20 to-transparent" />
       <div className="absolute top-[5vh] left-[5.2vw] right-[5.2vw] flex items-center justify-between text-[1.5vw] tracking-[.2em] text-muted">
         <img
-          src={base + 'media/platapay-logo.jpeg'}
+          src={base + 'media/platapay-logo.png'}
           crossOrigin="anonymous"
           className="h-[3.4vw] w-[8.8vw] rounded-[.35vw] border border-white/15 object-contain"
           alt="PlataPay"
@@ -34,7 +34,7 @@ export function Frame({
 export function PMark() {
   return (
     <img
-      src={base + 'media/platapay-logo.jpeg'}
+      src={base + 'media/platapay-logo.png'}
       crossOrigin="anonymous"
       className="h-[9vw] w-[12vw] rounded-[.8vw] border border-white/15 object-contain shadow-[0_0_5vw_rgba(76,0,138,.4)]"
       alt="PlataPay"

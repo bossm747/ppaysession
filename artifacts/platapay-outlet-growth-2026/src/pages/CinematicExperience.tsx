@@ -129,7 +129,7 @@ export default function CinematicExperience() {
 
       <div className="cinema-brand-watermark" aria-hidden="true">
         <img
-          src={base + 'media/platapay-logo.jpeg'}
+          src={base + 'media/platapay-logo.png'}
           crossOrigin="anonymous"
           alt=""
         />
@@ -151,7 +151,7 @@ export default function CinematicExperience() {
 
       <header className="cinema-topbar">
         <img
-          src={base + 'media/platapay-logo.jpeg'}
+          src={base + 'media/platapay-logo.png'}
           crossOrigin="anonymous"
           className="cinema-topbar-logo"
           alt="PlataPay"
